@@ -1,0 +1,35 @@
+{
+  "name": "cmd-backedges",
+  "version": "0.1.0",
+  "description": "Procedural, deterministic, infinite 2D maze/level generation API whose edges and lines serve as attachment targets for downstream 2D or 3D graphics, with per-edge metadata designed to drive future 3D extrusion.",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
+    "demo": "npm run build && node dist/src/gui/terminal.js"
+  },
+  "keywords": [
+    "maze",
+    "procedural-generation",
+    "infinite",
+    "deterministic",
+    "typescript",
+    "game-engine"
+  ],
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
